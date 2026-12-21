@@ -1,0 +1,400 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+/* ==========================================================================
+   "Dawn" look: bright, calm and positive, with a classical touch.
+   Overrides the Minimal Mistakes defaults before the theme loads.
+
+   Headings use Cormorant Garamond (SIL Open Font License, see
+   /assets/fonts/OFL.txt), served from this site itself so no third-party
+   font service is contacted. Body text uses the visitor's system font.
+   ========================================================================== */
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-latin.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("../fonts/cormorant-garamond-italic-latin.woff2") format("woff2");
+}
+
+/* Typefaces */
+$classic: "Cormorant Garamond", "Iowan Old Style", "Palatino Linotype",
+  Palatino, Georgia, serif;
+$header-font-family: $classic;
+$caption-font-family: $classic;
+
+/* Palette: clean white, soft ink, calm teal, a touch of warm gold */
+$white: #ffffff;
+$ink: #2b3238;
+$ink-soft: #5d6870;
+$teal: #2f6b6e;
+$teal-dark: #22504f;
+$gold: #b8965a;
+$mist: #f7f5f0;
+$rule: #e8e4dc;
+$dawn: linear-gradient(160deg, #e8f2f3 0%, #f6f3ea 55%, #fbe8da 100%);
+
+$background-color: $white;
+$text-color: $ink;
+$muted-text-color: $ink-soft;
+$border-color: $rule;
+$footer-background-color: $mist;
+$form-background-color: $mist;
+$code-background-color: $mist;
+
+$primary-color: $teal;
+$focus-color: $teal;
+$link-color: $teal;
+$link-color-hover: $teal-dark;
+$link-color-visited: $teal;
+$masthead-link-color: $ink;
+$masthead-link-color-hover: $teal;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* --------------------------------------------------------------------------
+   Shared touches
+   -------------------------------------------------------------------------- */
+
+body {
+  line-height: 1.7;
+}
+
+h1, h2, h3, h4, h5, h6,
+.page__title,
+.archive__item-title {
+  font-family: $classic;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* A small gold ornament used under key headings */
+@mixin ornament($align: center) {
+  content: "";
+  display: block;
+  width: 3.5em;
+  height: 1px;
+  margin: 0.6em 0 0;
+  background: $gold;
+
+  @if $align == center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+.btn--primary,
+.page__hero--overlay .btn {
+  border-radius: 2em;
+  font-family: $global-font-family;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  background: $white;
+  border-bottom: 1px solid $rule;
+}
+
+.greedy-nav {
+  background: $white;
+
+  .site-title {
+    font-family: $classic;
+    font-weight: 600;
+    font-size: 1.35em;
+    letter-spacing: 0.02em;
+  }
+
+  .visible-links a {
+    color: $ink-soft;
+
+    &:hover {
+      color: $teal;
+    }
+
+    &:before {
+      background: $gold;
+      height: 2px;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home page header: soft dawn light instead of the dark block
+   -------------------------------------------------------------------------- */
+
+.page__hero--overlay {
+  background: $dawn !important;
+  color: $ink;
+  padding: 4.5em 0 3.5em;
+  text-align: center;
+
+  .wrapper {
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+
+  .page__title,
+  .page__meta,
+  .page__lead,
+  .page__hero-caption,
+  .page__hero-caption a {
+    color: $ink;
+    text-shadow: none;
+  }
+
+  .page__title {
+    font-weight: 600;
+    font-size: 2.6em;
+    line-height: 1.1;
+
+    @include breakpoint($medium) {
+      font-size: 3.6em;
+    }
+
+    &:after {
+      @include ornament;
+      margin-top: 0.35em;
+    }
+  }
+
+  .page__lead {
+    max-width: 34em;
+    margin: 1em auto 0;
+    color: $ink-soft;
+    font-family: $classic;
+    font-style: italic;
+    font-weight: 500;
+    font-size: 1.35em;
+    line-height: 1.45;
+
+    @include breakpoint($medium) {
+      font-size: 1.6em;
+    }
+  }
+
+  .btn--light-outline {
+    margin: 0.35em 0.3em;
+    padding: 0.7em 1.9em;
+    font-size: 1em;
+    border: 1px solid $teal;
+    background: transparent;
+    color: $teal;
+    text-shadow: none;
+    box-shadow: none;
+
+    &:hover {
+      background: $teal;
+      color: $white;
+    }
+
+    /* The first button is the main call to action */
+    &:first-child {
+      background: $teal;
+      color: $white;
+
+      &:hover {
+        background: $teal-dark;
+        border-color: $teal-dark;
+      }
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Intro paragraph and the three sections on the home page
+   -------------------------------------------------------------------------- */
+
+.feature__wrapper {
+  border-bottom: none;
+  margin-bottom: 1.5em;
+  padding-top: 1em;
+}
+
+.feature__item--center .archive__item-excerpt {
+  max-width: 38em;
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 1.05em;
+  line-height: 1.8;
+  color: $ink;
+
+  &:before {
+    @include ornament;
+    margin: 0 auto 1.4em;
+  }
+}
+
+.feature__item:not(.feature__item--center) {
+  .archive__item {
+    background: $mist;
+    border-radius: 14px;
+    padding: 2em 1.75em 0.75em;
+    text-align: center;
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+
+    &:hover {
+      box-shadow: 0 10px 30px rgba(43, 50, 56, 0.08);
+      transform: translateY(-2px);
+    }
+
+    @include breakpoint($medium) {
+      min-height: 15em;
+    }
+  }
+
+  .archive__item-title {
+    margin-top: 0;
+    font-size: 1.7em;
+
+    &:after {
+      @include ornament;
+      width: 2em;
+      margin-top: 0.35em;
+    }
+  }
+
+  .archive__item-excerpt {
+    color: $ink-soft;
+  }
+}
+
+.btn--primary {
+  background: transparent;
+  border: 1px solid $teal;
+  color: $teal;
+  padding: 0.5em 1.6em;
+
+  &:hover {
+    background: $teal;
+    color: $white;
+  }
+
+  &:visited {
+    color: $teal;
+  }
+
+  &:visited:hover {
+    color: $white;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feature__item .archive__item,
+  .btn {
+    transition: none;
+  }
+
+  .feature__item .archive__item:hover {
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Inner pages
+   -------------------------------------------------------------------------- */
+
+.page__title {
+  font-size: 2.4em;
+}
+
+.page__content {
+  h2 {
+    border-bottom: none;
+    font-size: 1.75em;
+    margin-top: 1.8em;
+
+    &:after {
+      @include ornament(left);
+      width: 2.5em;
+    }
+  }
+
+  h3 {
+    font-size: 1.4em;
+  }
+}
+
+.author__name {
+  font-family: $classic;
+  font-weight: 600;
+  font-size: 1.4em;
+}
+
+.author__bio {
+  font-family: $classic;
+  font-style: italic;
+  font-size: 1.05em;
+  color: $ink-soft;
+}
+
+.toc {
+  border: 1px solid $rule;
+  border-radius: 10px;
+  box-shadow: none;
+  overflow: hidden;
+}
+
+.toc .nav__title {
+  background: $mist;
+  color: $ink;
+  font-family: $classic;
+  font-weight: 600;
+  font-size: 1.05em;
+}
+
+.toc__menu a {
+  color: $ink-soft;
+  font-weight: 400;
+  border-bottom-color: $rule;
+
+  &:hover {
+    color: $teal;
+    background: $mist;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.page__footer {
+  border-top: 1px solid $rule;
+  color: $ink-soft;
+
+  footer {
+    text-align: center;
+  }
+
+  .page__footer-follow ul {
+    padding-left: 0;
+  }
+
+  .page__footer-follow li strong {
+    display: none;
+  }
+
+  a {
+    color: $teal;
+  }
+}
