@@ -16,7 +16,7 @@ words_per_minute: 200
 # ---------------------------------------------------------------------------
 author:
   name: "Bharat Panja"
-  avatar: "/assets/images/profile.jpg" # add a square photo here later
+  # avatar: "/assets/images/profile.jpg" # turn on once a square photo is added (the missing file showed a broken image)
   bio: "Platform engineering leader. 20 years in Oracle ERP, OCI, and cloud infrastructure — now driving practical AI adoption."
   location: "United States"
   links:

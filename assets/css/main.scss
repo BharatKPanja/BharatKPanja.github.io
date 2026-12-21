@@ -1,0 +1,284 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+search: false
+---
+
+@charset "utf-8";
+
+/* ==========================================================================
+   Calm, classic look
+   Overrides the Minimal Mistakes defaults before the theme loads.
+   Uses only fonts already installed on the visitor's device, so no
+   third-party font service is contacted.
+   ========================================================================== */
+
+/* Typefaces: classic serif for everything */
+$serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua",
+  Georgia, serif;
+$body-serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia,
+  serif;
+$global-font-family: $body-serif;
+$header-font-family: $serif;
+$caption-font-family: $serif;
+
+/* Palette: warm ivory paper, soft ink, one quiet slate-blue accent */
+$paper: #fbfaf7;
+$paper-deep: #f3efe6;
+$ink: #2f3437;
+$ink-soft: #5f666b;
+$accent: #3d5a6c;
+$accent-dark: #2a4050;
+$rule: #e4dfd5;
+
+$background-color: $paper;
+$text-color: $ink;
+$muted-text-color: $ink-soft;
+$border-color: $rule;
+$footer-background-color: $paper-deep;
+$form-background-color: $paper-deep;
+$code-background-color: $paper-deep;
+
+$primary-color: $accent;
+$focus-color: $accent;
+$link-color: $accent;
+$link-color-hover: $accent-dark;
+$link-color-visited: $accent;
+$masthead-link-color: $ink;
+$masthead-link-color-hover: $accent;
+
+@import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
+@import "minimal-mistakes"; // main partials
+
+/* --------------------------------------------------------------------------
+   Lighter type weights: classic rather than heavy
+   -------------------------------------------------------------------------- */
+
+h1, h2, h3, h4, h5, h6,
+.page__title,
+.archive__item-title,
+.feature__item .archive__item-title {
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+
+.page__content h2 {
+  border-bottom: 1px solid $rule;
+  padding-bottom: 0.4em;
+}
+
+body {
+  line-height: 1.7;
+}
+
+/* --------------------------------------------------------------------------
+   Top bar
+   -------------------------------------------------------------------------- */
+
+.masthead {
+  background-color: $paper;
+  border-bottom: 1px solid $rule;
+}
+
+.greedy-nav {
+  background: $paper;
+
+  .site-title {
+    font-family: $serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+
+  a {
+    font-family: $serif;
+  }
+
+  .visible-links a:before {
+    background: $accent;
+    height: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Home page header: light band instead of the dark block
+   -------------------------------------------------------------------------- */
+
+.page__hero--overlay {
+  background-color: $paper-deep !important;
+  background-image: none !important;
+  border-bottom: 1px solid $rule;
+  color: $ink;
+  padding: 4em 0 2.5em;
+  text-align: center;
+
+  .wrapper {
+    padding-left: 1em;
+    padding-right: 1em;
+  }
+
+  .page__title,
+  .page__meta,
+  .page__lead,
+  .page__hero-caption,
+  .page__hero-caption a {
+    color: $ink;
+    text-shadow: none;
+  }
+
+  .page__title {
+    font-family: $serif;
+    font-weight: 400;
+    font-size: $type-size-1;
+    letter-spacing: 0.01em;
+  }
+
+  .page__lead {
+    max-width: 38em;
+    margin-left: auto;
+    margin-right: auto;
+    color: $ink-soft;
+    font-style: italic;
+    font-size: $type-size-4;
+  }
+
+  .btn--light-outline {
+    border: 1px solid $accent;
+    border-radius: 2em;
+    color: $accent;
+    font-family: $serif;
+    font-weight: 400;
+    padding: 0.55em 1.6em;
+    margin: 0 0.25em;
+    text-shadow: none;
+    box-shadow: none;
+
+    &:hover {
+      background-color: $accent;
+      color: $paper;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Intro paragraph and section cards on the home page
+   -------------------------------------------------------------------------- */
+
+.feature__wrapper {
+  border-bottom: none;
+  margin-bottom: 1em;
+}
+
+.feature__item--center .archive__item-excerpt {
+  font-size: 1.15em;
+  line-height: 1.7;
+  color: $ink;
+}
+
+.feature__item:not(.feature__item--center) .archive__item {
+  background: #fff;
+  border: 1px solid $rule;
+  border-top: 3px solid $accent;
+  border-radius: 4px;
+  padding: 1.5em 1.5em 0.5em;
+
+  @include breakpoint($medium) {
+    min-height: 12.5em;
+  }
+}
+
+.feature__item .archive__item-title {
+  font-family: $serif;
+  margin-top: 0;
+}
+
+/* Quiet outline buttons instead of solid grey blocks */
+.btn--primary {
+  background-color: transparent;
+  border: 1px solid $accent;
+  border-radius: 2em;
+  color: $accent;
+  font-family: $serif;
+  font-weight: 400;
+  padding: 0.45em 1.4em;
+
+  &:hover {
+    background-color: $accent;
+    color: $paper;
+  }
+
+  &:visited {
+    color: $accent;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Inner pages: sidebar and table of contents
+   -------------------------------------------------------------------------- */
+
+.author__name {
+  font-family: $serif;
+  font-weight: 500;
+}
+
+.author__content,
+.author__urls,
+.author__urls a {
+  font-family: $body-serif;
+}
+
+.author__bio {
+  font-style: italic;
+  color: $ink-soft;
+}
+
+.toc {
+  background: $paper;
+  border: 1px solid $rule;
+  box-shadow: none;
+}
+
+.toc .nav__title {
+  background: $paper-deep;
+  color: $ink;
+  font-family: $serif;
+  font-weight: 500;
+}
+
+.toc__menu a {
+  color: $ink-soft;
+  font-family: $serif;
+  font-weight: 400;
+  border-bottom-color: $rule;
+
+  &:hover {
+    color: $accent;
+    background: $paper-deep;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Footer
+   -------------------------------------------------------------------------- */
+
+.page__footer {
+  border-top: 1px solid $rule;
+  color: $ink-soft;
+  opacity: 1;
+  filter: none;
+
+  footer {
+    text-align: center;
+  }
+
+  .page__footer-follow ul {
+    padding-left: 0;
+  }
+
+  .page__footer-follow li strong {
+    display: none;
+  }
+
+  a {
+    color: $accent;
+    font-family: $serif;
+  }
+}
